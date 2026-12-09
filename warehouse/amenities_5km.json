@@ -1,0 +1,194 @@
+[
+  {
+    "place_id": "th-kan-heritage-001",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (กาญจนบุรี)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (กาญจนบุรี)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "th-pna-similan-001",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (พังงา)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (พังงา)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-144025468",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-245227907",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (Chiang Mai)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (Chiang Mai)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-249393224",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-255447451",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-259055962",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-259056661",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-259288817",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-259288820",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-259745325",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-261548236",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  }
+]

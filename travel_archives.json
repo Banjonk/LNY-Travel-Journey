@@ -1,0 +1,47 @@
+[
+  {
+    "id": "trv-arc-01",
+    "title": "กางเต็นท์นอนดูดาว ดอยเสมอดาว",
+    "region": "thailand",
+    "zone": "ภาคเหนือ",
+    "destination": "น่าน",
+    "category": "ดอย / แคมป์ปิ้ง",
+    "url": "https://www.youtube.com/results?search_query=เที่ยวน่าน+ดอยเสมอดาว"
+  },
+  {
+    "id": "trv-arc-02",
+    "title": "พายเรือคายัค คลองหรูด น้ำผุดธรรมชาติ",
+    "region": "thailand",
+    "zone": "ภาคใต้",
+    "destination": "กระบี่",
+    "category": "ทะเล / ล่องแพ",
+    "url": "https://www.youtube.com/results?search_query=พายเรือคลองหรูด+กระบี่"
+  },
+  {
+    "id": "trv-arc-03",
+    "title": "ตะลุยเดินชิลริมคลองโอตารุ เล่นสกีหิมะ",
+    "region": "asia",
+    "zone": "ญี่ปุ่น",
+    "destination": "ฮอกไกโด",
+    "category": "หิมะ / เมืองเก่า",
+    "url": "https://www.youtube.com/results?search_query=เที่ยวฮอกไกโด+โอตารุ"
+  },
+  {
+    "id": "trv-arc-04",
+    "title": "ล่องเรือกอนโดลา เวนิส เมืองแห่งสายน้ำ",
+    "region": "europe",
+    "zone": "อิตาลี",
+    "destination": "เวนิส",
+    "category": "ประวัติศาสตร์ / วิวเมือง",
+    "url": "https://www.youtube.com/results?search_query=เที่ยวเวนิส+อิตาลี"
+  },
+  {
+    "id": "trv-arc-05",
+    "title": "สำรวจมหาพีระมิดกิซ่าและหุบผากษัตริย์",
+    "region": "other",
+    "zone": "อียิปต์",
+    "destination": "ไคโร",
+    "category": "อารยธรรมโบราณ",
+    "url": "https://www.youtube.com/results?search_query=เที่ยวอียิปต์+พีระมิด"
+  }
+]

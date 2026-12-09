@@ -1,0 +1,409 @@
+[
+  {
+    "id": "th-kan-heritage-001",
+    "name": "สะพานข้ามแม่น้ำแคว ทางรถไฟสายมรณะถ้ำกระแซ & วัดถ้ำเสือ",
+    "english_name": "Bridge over the River Kwai & Death Railway",
+    "search_keyword": "Death Railway River Kwai Kanchanaburi",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-central",
+      "province": "กาญจนบุรี"
+    },
+    "coords": {
+      "lat": 14.0415,
+      "lng": 99.5037
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "terrain_type": "river_mountain",
+    "negative_tags": [
+      "beach",
+      "sea",
+      "ocean",
+      "island",
+      "coast",
+      "snow"
+    ],
+    "positive_tags": [
+      "railway",
+      "river",
+      "bridge",
+      "cave",
+      "raft",
+      "temple"
+    ],
+    "default_thumbnail": "",
+    "gallery": [],
+    "video_anchor": "https://www.youtube.com/shorts/BTekAwCDh3o",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดเข้าชมตามปกติ 06:00 - 18:00 น.",
+      "authority": "การรถไฟแห่งประเทศไทย / จังหวัดกาญจนบุรี"
+    },
+    "updated_at": null
+  },
+  {
+    "id": "th-loei-phukradueng-001",
+    "name": "อุทยานแห่งชาติภูกระดึง ผานกแอ่น & ผาหล่มสัก",
+    "english_name": "Phu Kradueng National Park",
+    "search_keyword": "Phu Kradueng National Park Loei",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-isan",
+      "province": "เลย"
+    },
+    "coords": {
+      "lat": 16.8837,
+      "lng": 101.7892
+    },
+    "category": "nature",
+    "type": "seasonal",
+    "season_months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "terrain_type": "mountain_cliff",
+    "negative_tags": [
+      "beach",
+      "sea",
+      "ocean"
+    ],
+    "positive_tags": [
+      "mountain",
+      "cliff",
+      "pine",
+      "fog",
+      "sunrise"
+    ],
+    "default_thumbnail": "",
+    "gallery": [],
+    "video_anchor": "https://www.youtube.com/watch?v=45dfx2w4Vy0",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดฤดูกาลท่องเที่ยวและพักแรม (1 ต.ค. - 31 พ.ค.)",
+      "authority": "กรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช"
+    },
+    "updated_at": null
+  },
+  {
+    "id": "th-pna-similan-001",
+    "name": "อุทยานแห่งชาติหมู่เกาะสิมิลัน & จุดชมวิวหินเรือใบ",
+    "english_name": "Similan Islands National Park",
+    "search_keyword": "Similan Islands Phang Nga Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-south",
+      "province": "พังงา"
+    },
+    "coords": {
+      "lat": 8.6558,
+      "lng": 97.6439
+    },
+    "category": "island",
+    "type": "seasonal",
+    "season_months": [
+      10,
+      11,
+      12,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "terrain_type": "marine_island",
+    "negative_tags": [
+      "snow",
+      "winter",
+      "train"
+    ],
+    "positive_tags": [
+      "island",
+      "beach",
+      "coral",
+      "sea",
+      "rock"
+    ],
+    "default_thumbnail": "",
+    "gallery": [],
+    "video_anchor": "https://www.youtube.com/watch?v=ns-2bz5HEr4",
+    "official_status": {
+      "is_closed": true,
+      "notice": "⛔ ปิดเกาะฟื้นฟูธรรมชาติและฤดูมรสุม (16 พ.ค. - 14 ต.ค.) ห้ามเรือนำเที่ยวเทียบท่า",
+      "authority": "ประกาศกรมอุทยานแห่งชาติ สัตว์ป่า และพันธุ์พืช (DNP)"
+    },
+    "updated_at": null
+  },
+  {
+    "id": "osm-144025468",
+    "name": "สามเหลี่ยมทองคำ",
+    "english_name": "สามเหลี่ยมทองคำ",
+    "search_keyword": "สามเหลี่ยมทองคำ Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 20.3544928,
+      "lng": 100.0848757
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=%E0%B8%AA%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%AB%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A1%E0%B8%97%E0%B8%AD%E0%B8%87%E0%B8%84%E0%B8%B3%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-245227907",
+    "name": "Chaloem Phra Kiat Pavilion Viewpoint",
+    "english_name": "Chaloem Phra Kiat Pavilion Viewpoint",
+    "search_keyword": "Chaloem Phra Kiat Pavilion Viewpoint Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "Chiang Mai"
+    },
+    "coords": {
+      "lat": 18.7914102,
+      "lng": 98.933245
+    },
+    "category": "nature",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=Chaloem%20Phra%20Kiat%20Pavilion%20Viewpoint%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-249393224",
+    "name": "Doi Pui Viewpoint",
+    "english_name": "Doi Pui Viewpoint",
+    "search_keyword": "Doi Pui Viewpoint Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 18.8165602,
+      "lng": 98.8890723
+    },
+    "category": "nature",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=Doi%20Pui%20Viewpoint%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-255447451",
+    "name": "Sri Phang Nga National Park",
+    "english_name": "Sri Phang Nga National Park",
+    "search_keyword": "Sri Phang Nga National Park Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 8.9987939,
+      "lng": 98.4580736
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=Sri%20Phang%20Nga%20National%20Park%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-259055962",
+    "name": "Plain of Jars Site 1 (Thong Hai Hin)",
+    "english_name": "Plain of Jars Site 1 (Thong Hai Hin)",
+    "search_keyword": "Plain of Jars Site 1 (Thong Hai Hin) Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 19.4315,
+      "lng": 103.1539479
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=Plain%20of%20Jars%20Site%201%20(Thong%20Hai%20Hin)%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-259056661",
+    "name": "Plain of Jars Site 3 (Hai Hin Lat Khai)",
+    "english_name": "Plain of Jars Site 3 (Hai Hin Lat Khai)",
+    "search_keyword": "Plain of Jars Site 3 (Hai Hin Lat Khai) Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 19.2927829,
+      "lng": 103.1504515
+    },
+    "category": "nature",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=Plain%20of%20Jars%20Site%203%20(Hai%20Hin%20Lat%20Khai)%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-259288817",
+    "name": "ดอยอินทนนท์",
+    "english_name": "Doi Inthanon",
+    "search_keyword": "ดอยอินทนนท์ Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 18.5884834,
+      "lng": 98.4874637
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=%E0%B8%94%E0%B8%AD%E0%B8%A2%E0%B8%AD%E0%B8%B4%E0%B8%99%E0%B8%97%E0%B8%99%E0%B8%99%E0%B8%97%E0%B9%8C%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-259288820",
+    "name": "น้ำตกสิริภูมิ",
+    "english_name": "Sirithan Waterfall",
+    "search_keyword": "น้ำตกสิริภูมิ Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 18.542638,
+      "lng": 98.5800889
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%A3%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%A1%E0%B8%B4%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-259745325",
+    "name": "Sirithan Waterfall viewing platform",
+    "english_name": "Sirithan Waterfall viewing platform",
+    "search_keyword": "Sirithan Waterfall viewing platform Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 18.5429673,
+      "lng": 98.5802119
+    },
+    "category": "nature",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=Sirithan%20Waterfall%20viewing%20platform%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  },
+  {
+    "id": "osm-261548236",
+    "name": "น้ำตกแม่คำปอง",
+    "english_name": "Mae Kampong Waterfall",
+    "search_keyword": "น้ำตกแม่คำปอง Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 18.8623688,
+      "lng": 99.3563506
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B9%81%E0%B8%A1%E0%B9%88%E0%B8%84%E0%B8%B3%E0%B8%9B%E0%B8%AD%E0%B8%87%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
+  }
+]

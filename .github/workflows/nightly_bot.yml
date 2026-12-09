@@ -1,0 +1,37 @@
+name: Nightly LNY Sentinel Bot
+
+on:
+  schedule:
+    # 17:00 UTC = 00:00 น. (เที่ยงคืนตรงของเวลาประเทศไทย)
+    - cron: '0 17 * * *'
+  # สามารถกดปุ่มสั่ง Run ด้วยมือบนเว็บ GitHub เพื่อทดสอบได้
+  workflow_dispatch:
+
+jobs:
+  sentinel-run:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # ให้สิทธิ์บอทเขียนและ Push ไฟล์อัปเดตขึ้น Repo
+
+    steps:
+      - name: 📥 ดึงโค้ดโปรเจกต์ (Checkout)
+        uses: actions/checkout@v4
+
+      - name: ⚙️ ตั้งค่า Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+
+      - name: 🚀 รันบอทตรวจเช็กลิงก์ กวาดข้อมูล และแจ้งเตือน LINE
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_ADMIN_USER_ID: ${{ secrets.LINE_ADMIN_USER_ID }}
+        run: |
+          node scripts/run_pipeline.js
+
+      - name: 💾 บันทึกและ Push การ์ดที่อัปเดตขึ้นหน้าเว็บ
+        run: |
+          git config --global user.name "LNY-Sentinel-Bot"
+          git config --global user.email "bot@lnytravel.local"
+          git add destinations.json bot/seed_landmarks.json warehouse/
+          git diff --quiet && git diff --staged --quiet || (git commit -m "🤖 [LNY Sentinel] อัปเดตข้อมูลท่องเที่ยวและคัดกรองลิงก์รูปภาพประจำวัน" && git push)

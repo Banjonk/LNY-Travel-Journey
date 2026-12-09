@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>LNY Travel Journey - แพลตฟอร์มท่องเที่ยวและเตือนภัยพิกัดจริงรอบโลก</title>
+
+  <!-- Google Font: Sarabun -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" >
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet Map CSS (สำหรับเรดาร์แผนที่นำทางพิกัดจริง) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- สไตล์ชีตหลักของระบบ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       1. Top Nav Bar (แถบนำทางหลัก + ช่องค้นหา Real-Time + เมนูพันธมิตร)
+       ========================================================================== -->
+  <header class="top-nav-container">
+    <div class="nav-row-main">
+      <div class="nav-brand">
+        <a href="#" class="brand-link" id="brandHomeBtn">
+          <!-- โลโก้แบรนด์ LNY -->
+          <img src="Logo_Travel.png" alt="LNY Travel Logo" style="height: 42px; width: auto; object-fit: contain;">
+        </a>
+      </div>
+
+      <!-- แคปซูลค้นหาอัจฉริยะ (ค้นหาพิกัดสดแบบ Real-Time ไม่ต้องกลัวหาไม่เจอ) -->
+      <div class="search-capsule" id="searchCapsule">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="ค้นหาจุดท่องเที่ยว เช่น ภูกระดึง, ถ้ำกระแซ, คาวากุจิโกะ..." autocomplete="off">
+        <button type="button" id="searchBtn">ค้นหา</button>
+        <button type="button" class="search-close-btn" id="searchCloseBtn">&times;</button>
+      </div>
+
+      <!-- ศูนย์สนับสนุนผู้พัฒนา -->
+      <div class="nav-support-hub">
+        <a href="#" class="btn-support coffee" id="btnBuyCoffee">☕ เลี้ยงกาแฟ</a>
+        <a href="#" class="btn-support scb" id="btnSupportPromptPay">💜 พร้อมเพย์</a>
+      </div>
+    </div>
+
+    <!-- แถบทางลัดบริการท่องเที่ยว (Affiliate Shortcuts) -->
+    <div class="nav-row-affiliates">
+      <div class="capsule-scroller">
+        <div class="aff-drop">
+          <button class="aff-btn">🏨 จองที่พัก &amp; แพพัก ▾</button>
+          <div class="aff-menu">
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>Agoda Special</strong><small>จองโรงแรมและแพริมน้ำลดสูงสุด 70%</small></a>
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>Booking.com</strong><small>ยกเลิกฟรี ใกล้จุดท่องเที่ยว</small></a>
+          </div>
+        </div>
+
+        <div class="aff-drop">
+          <button class="aff-btn">🚗 เช่ารถ &amp; ตั๋วเดินทาง ▾</button>
+          <div class="aff-menu">
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>Klook Pass</strong><small>บัตรรถไฟ JR, บัตรเข้าสวนสนุก</small></a>
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>Drivehub</strong><small>เช่ารถขับเองทั่วไทย คืนรถต่างสนามบินได้</small></a>
+          </div>
+        </div>
+
+        <div class="aff-drop">
+          <button class="aff-btn">📶 eSIM เน็ตต่างประเทศ ▾</button>
+          <div class="aff-menu">
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>eSIM Asia / Japan</strong><small>สแกน QR ใช้งานเน็ตไม่อั้นทันที</small></a>
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>eSIM Europe &amp; Worldwide</strong><small>ครอบคลุม 140+ ประเทศทั่วโลก</small></a>
+          </div>
+        </div>
+
+        <div class="aff-drop">
+          <button class="aff-btn">🛡️ ประกันภัยเดินทาง LNY ▾</button>
+          <div class="aff-menu">
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>MSIG Travel Easy</strong><small>คุ้มครองไฟล์ตดีเลย์ เจ็บป่วยฉุกเฉิน</small></a>
+            <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener"><strong>Tipinsure Global</strong><small>ยื่นขอวีซ่าเชงเก้นผ่าน 100%</small></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       2. Workspace Layout: Sidebar ซ้าย (World Hierarchy) + Main Content ขวา
+       ========================================================================== -->
+  <div class="portal-container">
+
+    <!-- เมนูด้านซ้าย: จัดหมวดหมู่ระดับโลก (Hierarchical Accordion) -->
+    <aside class="portal-sidebar">
+      <!-- ตัวกรองฤดูกาลท่องเที่ยว -->
+      <div class="sidebar-block">
+        <div class="sidebar-title">ฤดูกาลท่องเที่ยว (Seasonal Filter)</div>
+        <div class="season-chips">
+          <button class="chip-season active" data-season="all">🌐 แสดงทั้งหมด (ทั้งปี)</button>
+          <button class="chip-season" data-season="winter">❄️ ลมหนาว &amp; หมอกยอดดอย (ต.ค. - ก.พ.)</button>
+          <button class="chip-season" data-season="summer">☀️ ซัมเมอร์ ทะเล &amp; ดำน้ำ (มี.ค. - พ.ค.)</button>
+          <button class="chip-season" data-season="rainy">🌿 กรีนซีซั่น ป่าฝน &amp; ล่องแพ (มิ.ย. - ก.ย.)</button>
+        </div>
+      </div>
+
+      <!-- สารบัญจุดหมายปลายทางระดับโลก -->
+      <div class="sidebar-block">
+        <div class="sidebar-title">โซนท่องเที่ยวทั่วโลก (World Destinations)</div>
+        <div class="accordion-menu-root">
+
+          <!-- โซน 1: ประเทศไทย -->
+          <div class="accordion-item open">
+            <button class="acc-header" data-target="drawer-th">
+              <span class="acc-icon">🇹🇭</span>
+              <span class="acc-label">เที่ยวไทย (Thailand)</span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="acc-drawer custom-scroller" id="drawer-th">
+              <ul class="acc-sub-list">
+                <li class="acc-sub-item active" data-filter="all-th"><span class="sub-dot">•</span> ทั้งหมดในไทย</li>
+                <li class="acc-sub-item" data-filter="th-central"><span class="sub-dot">•</span> ภาคกลาง &amp; กาญจนบุรีล่องแพ</li>
+                <li class="acc-sub-item" data-filter="th-north"><span class="sub-dot">•</span> ภาคเหนือ &amp; ดอยหมอก (เชียงใหม่/น่าน)</li>
+                <li class="acc-sub-item" data-filter="th-south"><span class="sub-dot">•</span> ภาคใต้ &amp; อันดามัน (สิมิลัน/หลีเป๊ะ)</li>
+                <li class="acc-sub-item" data-filter="th-isan"><span class="sub-dot">•</span> ภาคอีสาน &amp; ริมโขง (เลย/ผาแต้ม/ภูกระดึง)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- โซน 2: เอเชียตะวันออก -->
+          <div class="accordion-item">
+            <button class="acc-header" data-target="drawer-asia">
+              <span class="acc-icon">🇯🇵</span>
+              <span class="acc-label">ญี่ปุ่น &amp; เอเชียตะวันออก</span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="acc-drawer custom-scroller" id="drawer-asia">
+              <ul class="acc-sub-list">
+                <li class="acc-sub-item" data-filter="jp-all"><span class="sub-dot">•</span> ญี่ปุ่น: ฟูจิ &amp; คาวากุจิโกะ</li>
+                <li class="acc-sub-item" data-filter="kr-all"><span class="sub-dot">•</span> เกาหลีใต้: โซล &amp; เชจู</li>
+                <li class="acc-sub-item" data-filter="cn-all"><span class="sub-dot">•</span> จีน: กำแพงเมืองจีน &amp; จางเจียเจี้ย</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- โซน 3: ยุโรป & ทั่วโลก -->
+          <div class="accordion-item">
+            <button class="acc-header" data-target="drawer-europe">
+              <span class="acc-icon">🏰</span>
+              <span class="acc-label">ยุโรป &amp; โกลบอล</span>
+              <span class="acc-arrow">▼</span>
+            </button>
+            <div class="acc-drawer custom-scroller" id="drawer-europe">
+              <ul class="acc-sub-list">
+                <li class="acc-sub-item" data-filter="eu-swiss"><span class="sub-dot">•</span> สวิตเซอร์แลนด์: ยอดเขาแมทเทอร์ฮอร์น</li>
+                <li class="acc-sub-item" data-filter="eu-france"><span class="sub-dot">•</span> ฝรั่งเศส: ปารีส &amp; หอไอเฟล</li>
+                <li class="acc-sub-item" data-filter="world-all"><span class="sub-dot">•</span> จุดชมวิวระดับโลก (Global Highlights)</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- การ์ดคำแนะนำความปลอดภัยประจำวัน -->
+      <div class="sidebar-block advice-card">
+        <h4>🛡️ Safety First Intelligence</h4>
+        <p>ระบบเชื่อมโยงพยากรณ์อากาศและเรดาร์มรสุมอัตโนมัติ หากตรวจพบมรสุมหรือประกาศปิดอุทยาน จะแสดงป้ายเตือนทันทีเพื่อความปลอดภัยของนักท่องเที่ยว</p>
+        <a href="tel:1155" class="btn-sidebar-link">📞 สายด่วนตำรวจท่องเที่ยว 1155</a>
+      </div>
+    </aside>
+
+    <!-- พื้นที่แสดงผลเนื้อหาหลัก (Hero Showcase + Cards Grid) -->
+    <main class="portal-main">
+
+      <!-- Hero Slider ไฮไลต์เด่น (ตัดฟิล์มดำออก 100% ภาพใสเต็มตา) -->
+      <section class="hero-slider-wrap" id="heroSliderWrap">
+        <div class="hero-bg-overlay" id="heroBgOverlay"></div>
+        <div class="hero-slide">
+          <div class="hero-bottom-bar">
+            <div class="hero-text-group">
+              <div class="hero-meta-row">
+                <span class="hero-tag" id="heroTag">🇹🇭 มรดกประวัติศาสตร์ &amp; ธรรมชาติ</span>
+              </div>
+              <h1 class="hero-title" id="heroTitle">กาญจนบุรี สะพานข้ามแม่น้ำแคว ทางรถไฟสายมรณะ &amp; ล่องแพชุกโดน</h1>
+              <p class="hero-desc" id="heroDesc">สัมผัสทางรถไฟหน้าผาถ้ำกระแซ นั่งแพริมน้ำแควน้อย และชมวิวยามเช้าวัดถ้ำเสือ</p>
+            </div>
+            <button type="button" class="btn-hero-review" id="btnHeroOpen">ดูรายละเอียด &amp; สื่อ 10 ภาพ</button>
+          </div>
+        </div>
+
+        <!-- ปุ่มเลื่อนและจุดบอกตำแหน่ง Slider -->
+        <button class="slider-arrow left" id="heroPrevBtn">&#10094;</button>
+        <button class="slider-arrow right" id="heroNextBtn">&#10095;</button>
+        <div class="slider-dots" id="heroDotsWrap"></div>
+      </section>
+
+      <!-- ส่วนหัวตารางพิกัดท่องเที่ยว -->
+      <div class="content-header-bar">
+        <div>
+          <h2 id="currentGridTitle">พิกัดท่องเที่ยวคัดสรรทางการ (Real-Time Radar)</h2>
+          <span class="update-sub" id="updateSubtitle">เชื่อมโยงข้อมูลสภาพอากาศและสถานะเปิด-ปิดอัตโนมัติ</span>
+        </div>
+        <span class="badge-count" id="placesCountBadge">กำลังโหลด...</span>
+      </div>
+
+      <!-- กริดแสดงการ์ดสถานที่ท่องเที่ยว (4 คอลัมน์บน Desktop, 2 คอลัมน์บนมือถือ) -->
+      <div class="places-grid" id="placesGrid">
+        <!-- การ์ดจะถูกแทรกแบบ Dynamic ผ่าน app.js -->
+      </div>
+
+      <!-- ปุ่มโหลดเพิ่ม -->
+      <div class="load-more-wrap">
+        <button type="button" class="btn-load-more" id="btnLoadMore" style="display:none;">โหลดพิกัดเพิ่มเติม</button>
+      </div>
+
+    </main>
+  </div>
+
+<!-- ==========================================================================
+       3. Multi-Media Portal Modal (แกลเลอรี 10 ภาพ <-> คลิปสั้น <-> แผนที่นำทาง)
+       ========================================================================== -->
+  <div class="modal-overlay" id="mediaPortalModal">
+    <div class="modal-window">
+      
+      <!-- หัว Modal + ปุ่มสวิตช์สื่อ 3 โหมด -->
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-badge" id="modalBadge">พิกัดตรวจสอบแล้ว</span>
+          <h3 id="modalTitle">ชื่อสถานที่ท่องเที่ยว</h3>
+        </div>
+
+        <div class="modal-header-actions">
+          <!-- ปุ่มดูคลิปสั้นทางการ -->
+          <a href="#" target="_blank" rel="noopener" class="btn-direct-yt" id="modalBtnDirectYt">
+            ▶ คลิปทางการ
+          </a>
+
+          <!-- สวิตช์สลับโหมด: แกลเลอรีภาพถ่าย <-> เรดาร์แผนที่นำทาง -->
+          <div class="media-tabs-switcher">
+            <button type="button" class="btn-tab-media active" id="tabBtnGallery">🖼️ ภาพถ่าย (10 ภาพ)</button>
+            <button type="button" class="btn-tab-media" id="tabBtnRadar">🗺️ เรดาร์นำทาง</button>
+          </div>
+
+          <button type="button" class="btn-close-modal" id="modalCloseBtn">&times;</button>
+        </div>
+      </div>
+
+      <!-- แถบแจ้งเตือนสถานะทางการ (ปิดเกาะ / เปิดปกติ) -->
+      <div id="modalStatusBanner" style="display:none; padding:10px 16px; margin: 10px 16px 0; border-radius: 8px; font-size: 0.85rem;"></div>
+
+      <!-- แถบแสดงสภาพอากาศและตรวจจับมรสุม (ปิดได้ ไม่ขวางสายตา) -->
+      <div id="modalWeatherAlertWrap" style="padding: 0 16px; margin-top: 8px;"></div>
+
+      <!-- เนื้อหาภายใน Modal -->
+      <div class="modal-body-wrapper">
+
+        <!-- [โหมด 1: แกลเลอรีภาพถ่ายสถานที่จริง 10 ภาพ] -->
+        <div class="modal-view-state" id="modalViewStateGallery">
+          <div class="gallery-slider-box">
+            <span class="gallery-counter-badge" id="galleryCounter">1 / 10</span>
+            <div class="gallery-slide-wrap" id="modalGallerySlideWrap">
+              <!-- รูปภาพ 10 ภาพจะถูกดึง On-Demand และแทรกที่นี่ -->
+            </div>
+            <button class="gal-arrow left" id="galPrevBtn">&#10094;</button>
+            <button class="gal-arrow right" id="galNextBtn">&#10095;</button>
+            <div class="gal-dots" id="galDotsWrap"></div>
+          </div>
+
+          <!-- ข้อมูลสรุปและปุ่มอำนวยความสะดวกในระยะ 5 กม. -->
+          <div class="video-info-box">
+            <div class="video-desc-wrap">
+              <h4 id="modalSubHeading">ข้อมูลการเดินทาง &amp; พิกัดรอบข้าง</h4>
+              <p id="modalDescText">ระบบกำลังแสดงผลภาพถ่ายจริงที่บันทึก ณ พิกัดดาวเทียม</p>
+            </div>
+            <div class="modal-affiliate-actions">
+              <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener" class="btn-smart-aff hotel" id="btnModalHotel">
+                🏨 ค้นหาที่พัก &amp; แพพักในระยะ 5 กม.
+              </a>
+              <a href="https://atth.me/001jzw002anw" target="_blank" rel="noopener" class="btn-smart-aff insure">
+                🛡️ ซื้อประกันภัยเดินทางทริปนี้
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- [โหมด 2: เรดาร์แผนที่นำทาง Leaflet Map พิกัดจริง] -->
+        <div class="modal-view-state hidden" id="modalViewStateRadar">
+          <div class="map-radar-bar">
+            <div class="route-metrics">
+              <span>พิกัด: <strong id="radarCoordText">14.0415, 99.5037</strong></span>
+            </div>
+            <a href="#" target="_blank" rel="noopener" class="btn-open-gmaps" id="btnOpenGoogleMaps">
+              🗺️ เปิดใน Google Maps นำทาง
+            </a>
+          </div>
+
+          <!-- กรอบแผนที่ Leaflet -->
+          <div class="interactive-map-container" id="radarMapContainer"></div>
+
+          <!-- การ์ดแจ้งสถานีตำรวจและสายด่วนฉุกเฉินในพื้นที่ -->
+          <div class="safety-quick-card">
+            <div class="safety-icon">🚨</div>
+            <div class="safety-info">
+              <h5 id="safetyStationName">สถานีตำรวจภูธรในพื้นที่</h5>
+              <p id="safetyStationTel">โทรฉุกเฉิน: 191 หรือ 1155</p>
+            </div>
+            <a href="tel:191" class="btn-call-emergency" id="btnCallPolice">โทรฉุกเฉินทันที</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       4. LNY Unified Master Footer (Semantic SEO + คำชี้แจงโปร่งใส รวมร่างชั้นเดียว)
+       ========================================================================== -->
+  <footer class="lny-master-footer">
+    <div class="footer-inner-wrapper">
+      
+      <!-- หัวข้อ Semantic SEO จัดกึ่งกลางจอ -->
+      <div class="seo-center-header">
+        <h2 class="seo-title-text">🗺️ ศูนย์รวมพิกัดท่องเที่ยว &amp; แผนที่เรดาร์เดินทาง LNY</h2>
+        <p class="seo-subtitle-text">สำรวจจุดเช็กอินยอดนิยม รายงานสภาพอากาศ และเบอร์ฉุกเฉิน สภ. ประจำพื้นที่ทั่วไทยและต่างประเทศ</p>
+      </div>
+
+      <!-- โต๊ะอาหาร SEO กางเต็มจอ 6 คอลัมน์ (สไลด์เฉพาะแนวตั้ง ตัวหนังสือยาวชัดเจน) -->
+      <div class="seo-scroll-container">
+        <div class="seo-grid-6cols">
+          
+          <!-- คอลัมน์ 1: ภาคเหนือ -->
+          <div class="seo-box">
+            <h3 class="box-title">🏔️ ภาคเหนือ ยอดดอย</h3>
+            <ul class="box-links">
+              <li><a href="#" onclick="handleSearch('ดอยอินทนนท์'); return false;">ดอยอินทนนท์ เชียงใหม่</a></li>
+              <li><a href="#" onclick="handleSearch('ม่อนแจ่ม'); return false;">ม่อนแจ่ม สันป่าเกี๊ยะ</a></li>
+              <li><a href="#" onclick="handleSearch('ดอยเสมอดาว'); return false;">ดอยเสมอดาว ผาหัวสิงห์ น่าน</a></li>
+              <li><a href="#" onclick="handleSearch('ภูชี้ฟ้า'); return false;">ภูชี้ฟ้า ทะเลหมอก เชียงราย</a></li>
+              <li><a href="#" onclick="handleSearch('ปางอุ๋ง'); return false;">ปางอุ๋ง สวิสเมืองไทย แม่ฮ่องสอน</a></li>
+              <li><a href="#" onclick="handleSearch('ดอยแม่สลอง'); return false;">ไร่ชาดอยแม่สลอง เชียงราย</a></li>
+            </ul>
+          </div>
+
+          <!-- คอลัมน์ 2: ภาคกลาง & ตะวันตก -->
+          <div class="seo-box">
+            <h3 class="box-title">🚂 ภาคกลาง &amp; มรดกแม่น้ำแคว</h3>
+            <ul class="box-links">
+              <li><a href="#" onclick="handleSearch('สะพานข้ามแม่น้ำแคว'); return false;">สะพานข้ามแม่น้ำแคว กาญจนบุรี</a></li>
+              <li><a href="#" onclick="handleSearch('ถ้ำกระแซ'); return false;">ทางรถไฟสายมรณะ ถ้ำกระแซ</a></li>
+              <li><a href="#" onclick="handleSearch('วัดถ้ำเสือ'); return false;">วัดถ้ำเสือ ท่าม่วง กาญจนบุรี</a></li>
+              <li><a href="#" onclick="handleSearch('น้ำตกเอราวัณ'); return false;">อุทยานแห่งชาติน้ำตกเอราวัณ</a></li>
+              <li><a href="#" onclick="handleSearch('สังขละบุรี'); return false;">สะพานมอญ สังขละบุรี</a></li>
+              <li><a href="#" onclick="handleSearch('อยุธยา'); return false;">วัดไชยวัฒนาราม อยุธยา</a></li>
+            </ul>
+          </div>
+
+          <!-- คอลัมน์ 3: ภาคอีสาน -->
+          <div class="seo-box">
+            <h3 class="box-title">🌾 ภาคอีสาน มหานทีโขง</h3>
+            <ul class="box-links">
+              <li><a href="#" onclick="handleSearch('ภูกระดึง'); return false;">ภูกระดึง ผาหล่มสัก เลย</a></li>
+              <li><a href="#" onclick="handleSearch('ผาแต้ม'); return false;">อุทยานแห่งชาติผาแต้ม แม่น้ำโขง</a></li>
+              <li><a href="#" onclick="handleSearch('สามพันโบก'); return false;">สามพันโบก แกรนด์แคนยอนสยาม</a></li>
+              <li><a href="#" onclick="handleSearch('เชียงคาน'); return false;">ถนนคนเดินเชียงคาน ริมโขง</a></li>
+              <li><a href="#" onclick="handleSearch('ภูทับเบิก'); return false;">ภูทับเบิก ทะเลหมอกกะหล่ำปลี</a></li>
+              <li><a href="#" onclick="handleSearch('พิมาย'); return false;">อุทยานประวัติศาสตร์พิมาย โคราช</a></li>
+            </ul>
+          </div>
+
+          <!-- คอลัมน์ 4: ภาคใต้ & อันดามัน -->
+          <div class="seo-box">
+            <h3 class="box-title">🏝️ ทะเลใต้ &amp; อันดามัน</h3>
+            <ul class="box-links">
+              <li><a href="#" onclick="handleSearch('สิมิลัน'); return false;">หมู่เกาะสิมิลัน หินเรือใบ พังงา</a></li>
+              <li><a href="#" onclick="handleSearch('หลีเป๊ะ'); return false;">เกาะหลีเป๊ะ หาดพัทยา สตูล</a></li>
+              <li><a href="#" onclick="handleSearch('เชี่ยวหลาน'); return false;">เขื่อนเชี่ยวหลาน สุราษฎร์ธานี</a></li>
+              <li><a href="#" onclick="handleSearch('แหลมพรหมเทพ'); return false;">แหลมพรหมเทพ ชมอาทิตย์ตก ภูเก็ต</a></li>
+              <li><a href="#" onclick="handleSearch('เกาะพีพี'); return false;">อ่าวมาหยา เกาะพีพีดอน กระบี่</a></li>
+              <li><a href="#" onclick="handleSearch('ไร่เลย์'); return false;">หาดไร่เลย์ ถ้ำพระนาง กระบี่</a></li>
+            </ul>
+          </div>
+
+          <!-- คอลัมน์ 5: เอเชียตะวันออก -->
+          <div class="seo-box">
+            <h3 class="box-title">⛩️ เอเชีย &amp; ดินแดนอาทิตย์อุทัย</h3>
+            <ul class="box-links">
+              <li><a href="#" onclick="handleSearch('ฟูจิ'); return false;">ทะเลสาบคาวากุจิโกะ ภูเขาไฟฟูจิ</a></li>
+              <li><a href="#" onclick="handleSearch('เจดีย์ชูเรโต'); return false;">เจดีย์แดงชูเรโต ยามานาชิ</a></li>
+              <li><a href="#" onclick="handleSearch('ชิราคาวาโกะ'); return false;">หมู่บ้านมรดกโลก ชิราคาวาโกะ</a></li>
+              <li><a href="#" onclick="handleSearch('เกียวโต'); return false;">ป่าไผ่อาราชิยามะ เกียวโต</a></li>
+              <li><a href="#" onclick="handleSearch('โซล'); return false;">พระราชวังเคียงบกกุง เกาหลีใต้</a></li>
+              <li><a href="#" onclick="handleSearch('ดานัง'); return false;">สะพานมือทองคำ บานาฮิลล์ เวียดนาม</a></li>
+            </ul>
+          </div>
+
+          <!-- คอลัมน์ 6: ยุโรป & อาร์กติก -->
+          <div class="seo-box">
+            <h3 class="box-title">🏔️ ยุโรป &amp; อาร์กติกเซอร์เคิล</h3>
+            <ul class="box-links">
+              <li><a href="#" onclick="handleSearch('แมทเทอร์ฮอร์น'); return false;">ยอดเขาแมทเทอร์ฮอร์น สวิตเซอร์แลนด์</a></li>
+              <li><a href="#" onclick="handleSearch('จุงเฟรา'); return false;">ยอดเขาจุงเฟรายอร์ค สวิตเซอร์แลนด์</a></li>
+              <li><a href="#" onclick="handleSearch('ฮัลล์สตัทท์'); return false;">หมู่บ้านริมทะเลสาบ ฮัลล์สตัทท์</a></li>
+              <li><a href="#" onclick="handleSearch('โดโลไมท์'); return false;">เทือกเขาโดโลไมท์ แอลป์ อิตาลี</a></li>
+              <li><a href="#" onclick="handleSearch('ไอซ์แลนด์'); return false;">น้ำตกสโกกาฟอสส์ ถ้ำน้ำแข็ง ไอซ์แลนด์</a></li>
+              <li><a href="#" onclick="handleSearch('ทรอมโซ'); return false;">ล่าแสงเหนือ อาร์กติก นอร์เวย์</a></li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+     <!-- 3. ส่วนปิดท้ายเว็บ: จัดเรียงคู่สมดุล & ลิงก์กึ่งกลางหน้าจอ -->
+      <div class="footer-bottom-unified">
+        
+        <!-- แถวบน: แบ่ง 2 คอลัมน์เรียงคู่กันสมดุล -->
+        <div class="footer-dual-notes">
+          <div class="note-card">
+            <strong>LNY Travel Journey</strong>
+            <p>ระบบสารสนเทศเพื่อการเดินทางระดับโลก พัฒนาขึ้นด้วยสถาปัตยกรรม Just-In-Time Geosearch เพื่อสนับสนุนความปลอดภัยของนักเดินทางและข้อมูลที่แท้จริงจากพิกัดจริง</p>
+          </div>
+          <div class="note-card affiliate-box">
+            <strong>การเปิดเผยข้อมูลพันธมิตร:</strong>
+            <p>บริการจองที่พัก ประกันภัย และตั๋วเดินทาง เป็นการเชื่อมโยงกับผู้ให้บริการทางการ การคลิกจองผ่านลิงก์อาจช่วยสนับสนุนการพัฒนาระบบโดยไม่มีค่าใช้จ่ายเพิ่มเติมแก่ผู้ใช้</p>
+          </div>
+        </div>
+
+        <!-- แถวล่าง: เมนูกฎหมายและลิขสิทธิ์ จัดกึ่งกลางจอ 100% -->
+        <div class="footer-center-legal">
+          <nav class="legal-links-row">
+            <a href="about.html">เกี่ยวกับเรา (About)</a>
+            <span class="legal-dot">•</span>
+            <a href="privacy.html">นโยบายความเป็นส่วนตัว</a>
+            <span class="legal-dot">•</span>
+            <a href="terms.html">เงื่อนไขการใช้งาน</a>
+            <span class="legal-dot">•</span>
+            <a href="tel:1155" class="highlight-tel">🚨 สายด่วนฉุกเฉินท่องเที่ยว (1155)</a>
+          </nav>
+          <div class="copy-year">
+            &copy; 2026 LNY Travel Journey. พัฒนาระบบด้วยความตั้งใจเพื่อความปลอดภัยของนักเดินทางทั่วโลก.
+          </div>
+        </div>
+       </div>
+      </div>
+  </footer>
+
+  <!-- Leaflet Map JS (สำหรับเรดาร์แผนที่พิกัดจริง) -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- สคริปต์ควบคุมระบบหลักของหน้าเว็บ -->
+  <script src="app.js"></script>
+ 
+</body>
+</html>

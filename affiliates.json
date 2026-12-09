@@ -1,0 +1,138 @@
+[
+  {
+    "id": "linkTripCom",
+    "name": "Trip.com",
+    "category": "booking",
+    "title": "จองตั๋วเครื่องบิน โรงแรม ที่พักราคาประหยัด (Trip.com)",
+    "url": "https://atth.me/001jzw002anw",
+    "fallbackUrl": "https://th.trip.com"
+  },
+  {
+    "id": "linkTraveloka",
+    "name": "Traveloka",
+    "category": "booking",
+    "title": "จองตั๋วเครื่องบิน ที่พัก ไลฟ์สไตล์ (Traveloka)",
+    "url": "https://atth.me/003v5v002anw",
+    "fallbackUrl": "https://www.traveloka.com/th-th"
+  },
+  {
+    "id": "linkKlook",
+    "name": "Klook",
+    "category": "activity",
+    "title": "ดีลท่องเที่ยว บัตรผ่าน สวนสนุก ทัวร์สากล (Klook)",
+    "url": "https://atth.me/00dzj7002anw",
+    "fallbackUrl": "https://www.klook.com/th/"
+  },
+  {
+    "id": "linkPelago",
+    "name": "Pelago by Singapore Airlines",
+    "category": "activity",
+    "title": "กิจกรรมท่องเที่ยว ประสบการณ์ระดับพรีเมียม (Pelago)",
+    "url": "https://atth.me/00dbyl002anw",
+    "fallbackUrl": "https://www.pelago.com"
+  },
+  {
+    "id": "linkGoCity",
+    "name": "Go City",
+    "category": "pass",
+    "title": "บัตรพาสท่องเที่ยวเที่ยวไม่อั้นทั่วโลก (Go City)",
+    "url": "https://atth.me/00c1ms002anw",
+    "fallbackUrl": "https://gocity.com"
+  },
+  {
+    "id": "linkCentara",
+    "name": "Centara Hotels & Resorts",
+    "category": "hotel",
+    "title": "โรงแรมและรีสอร์ตชั้นนำในเครือเซ็นทารา",
+    "url": "https://atth.me/00d9oe002anw",
+    "fallbackUrl": "https://www.centarahotelsresorts.com"
+  },
+  {
+    "id": "linkAnantara",
+    "name": "Anantara Hotels & Resorts",
+    "category": "hotel",
+    "title": "พักผ่อนหรูหราเหนือระดับกับ อนันตรา รีสอร์ต",
+    "url": "https://atth.me/00d9j5002anw",
+    "fallbackUrl": "https://www.anantara.com"
+  },
+  {
+    "id": "linkComo",
+    "name": "COMO Hotels and Resorts",
+    "category": "hotel",
+    "title": "รีสอร์ตและเวลเนสหรูระดับโลก (COMO)",
+    "url": "https://atth.me/00d9p4002anw",
+    "fallbackUrl": "https://www.comohotels.com"
+  },
+  {
+    "id": "linkAiralo",
+    "name": "Airalo eSIM",
+    "category": "connectivity",
+    "title": "eSIM ใช้งานเน็ตต่างประเทศทั่วโลก สะดวกไม่ต้องเปลี่ยนซิม (Airalo)",
+    "url": "https://atth.me/00d74u002anw",
+    "fallbackUrl": "https://www.airalo.com"
+  },
+  {
+    "id": "linkTraveSim",
+    "name": "TRAVeSIM",
+    "category": "connectivity",
+    "title": "ซิมท่องเที่ยวต่างประเทศความเร็วสูง (TRAVeSIM)",
+    "url": "https://atth.me/00eoq9002anw",
+    "fallbackUrl": "https://www.berrymobile.jp/thailand/"
+  },
+  {
+    "id": "linkNihonSim",
+    "name": "NihonSim",
+    "category": "connectivity",
+    "title": "ซิมเที่ยวญี่ปุ่นโดยเฉพาะ เน็ตแรงไม่อั้น (NihonSim)",
+    "url": "https://atth.me/00eoqu002anw",
+    "fallbackUrl": "https://www.berrymobile.jp/thailand/"
+  },
+  {
+    "id": "linkMsigTravel",
+    "name": "MSIG Travel Easy Plus",
+    "category": "insurance",
+    "title": "ประกันภัยการเดินทางต่างประเทศ อุ่นใจทุกทริป (MSIG)",
+    "url": "https://atth.me/000bqk002anw",
+    "fallbackUrl": "https://www.msig-thai.com"
+  },
+  {
+    "id": "linkAxaInterTravel",
+    "name": "AXA International Travel Insurance",
+    "category": "insurance",
+    "title": "ประกันเดินทางต่างประเทศ คุ้มครองฉุกเฉินระดับโลก (AXA)",
+    "url": "https://atth.me/00e49z002anw",
+    "fallbackUrl": "https://www.axa.co.th"
+  },
+  {
+    "id": "linkAxaDomesticTravel",
+    "name": "AXA Domestic Travel Insurance",
+    "category": "insurance",
+    "title": "ประกันการเดินทางท่องเที่ยวในประเทศ (AXA)",
+    "url": "https://atth.me/00424e002anw",
+    "fallbackUrl": "https://www.axa.co.th"
+  },
+  {
+    "id": "linkScbTravel",
+    "name": "SCB Protect Travel",
+    "category": "insurance",
+    "title": "ประกันเดินทางต่างประเทศจาก SCB Protect คุ้มครองครบวงจร",
+    "url": "https://atth.me/00db8m002anw",
+    "fallbackUrl": "https://scbprotect.co.th"
+  },
+  {
+    "id": "linkDecathlon",
+    "name": "Decathlon",
+    "category": "gear",
+    "title": "อุปกรณ์เดินป่า ตั้งแคมป์ กางเต็นท์ เสื้อกันหนาว (Decathlon)",
+    "url": "https://atth.me/00d3ks002anw",
+    "fallbackUrl": "https://www.decathlon.co.th"
+  },
+  {
+    "id": "linkJdSports",
+    "name": "JD Sports",
+    "category": "gear",
+    "title": "รองเท้าผ้าใบ รองเท้าวิ่ง แฟชั่นสายลุย (JD Sports)",
+    "url": "https://atth.me/00brsj002anw",
+    "fallbackUrl": "https://www.jdsports.co.th"
+  }
+]

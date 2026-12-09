@@ -1,0 +1,1440 @@
+/* ==========================================================================
+   1. ค่าพื้นฐาน (Global Setup & Variables)
+   ========================================================================== */
+:root {
+  --primary: #0284c7;
+  --primary-hover: #0369a1;
+  --accent: #38bdf8;
+  --bg-main: #f1f5f9;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --danger: #e11d48;
+  --success: #10b981;
+  --warning: #f59e0b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   2. Top Nav 2 แถวสมบูรณ์แบบ (ปลดล็อก Overflow ให้ Dropdown ลอยได้ 100%)
+   ========================================================================== */
+.top-nav-container {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  overflow: visible !important;
+}
+
+.nav-row-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 24px;
+  gap: 16px;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.nav-brand {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.main-logo-img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.2s ease;
+}
+
+.main-logo-img:hover {
+  transform: scale(1.02);
+}
+
+.search-capsule {
+  flex: 1;
+  max-width: 580px;
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 30px;
+  padding: 4px 6px 4px 14px;
+  transition: all 0.25s ease;
+}
+
+.search-capsule:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+  background: #fff;
+}
+
+.search-icon { margin-right: 6px; font-size: 0.95rem; }
+
+.search-capsule input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--text-main);
+}
+
+.search-capsule button#searchBtn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background 0.2s;
+}
+
+.search-capsule button#searchBtn:hover {
+  background: var(--primary-hover);
+}
+
+.search-close-btn {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.nav-support-hub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.btn-support {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-support.coffee { background: #fef9c3; color: #854d0e; border-color: #fef08a; }
+.btn-support.coffee:hover { background: #fef08a; }
+.btn-support.scb { background: #f3e8ff; color: #4c1d95; border-color: #e9d5ff; }
+.btn-support.scb:hover { background: #e9d5ff; }
+
+.nav-row-affiliates {
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  padding: 6px 20px;
+  position: relative;
+  overflow: visible !important;
+}
+
+.capsule-scroller {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  overflow: visible !important;
+  flex-wrap: wrap;
+}
+
+.aff-drop {
+  position: relative;
+  display: inline-block;
+}
+
+.aff-btn {
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+  user-select: none;
+}
+
+.aff-btn:hover, .aff-btn.active {
+  background: #e0f2fe;
+  color: var(--primary-hover);
+  border-color: #7dd3fc;
+}
+
+.aff-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: #ffffff;
+  min-width: 260px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+  padding: 6px;
+  z-index: 99999 !important;
+}
+
+.aff-menu.show,
+.aff-drop:hover .aff-menu {
+  display: flex !important;
+  flex-direction: column;
+  gap: 2px;
+  animation: dropFade 0.18s ease-out;
+}
+
+@keyframes dropFade {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.aff-menu a {
+  display: flex !important;
+  flex-direction: column;
+  padding: 9px 14px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: all 0.15s ease;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.aff-menu a:last-child {
+  border-bottom: none;
+}
+
+.aff-menu a:hover {
+  background: #f0f9ff;
+  padding-left: 18px;
+}
+
+.aff-menu a strong {
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+.aff-menu a small {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   3. เลย์เอาต์ Workspace & Hierarchical Accordion Sidebar (ฝั่งซ้าย)
+   ========================================================================== */
+.portal-container {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  max-width: 1360px;
+  margin: 18px auto;
+  padding: 0 16px;
+  gap: 20px;
+}
+
+.portal-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: fit-content;
+}
+
+.sidebar-block {
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  padding: 14px;
+}
+
+.sidebar-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+/* --- Season Chips Control --- */
+.season-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chip-season {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.chip-season:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.chip-season.active {
+  background: #ecfeff;
+  border-color: #06b6d4;
+  color: #0e7490;
+  box-shadow: 0 1px 3px rgba(6, 182, 212, 0.15);
+}
+
+/* --- Accordion Menu Hierarchy --- */
+.accordion-menu-root {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.accordion-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.accordion-item.active,
+.accordion-item:hover {
+  border-color: #bae6fd;
+}
+
+.acc-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  background: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--text-main);
+  text-align: left;
+  gap: 8px;
+  transition: background 0.15s ease;
+}
+
+.acc-header:hover {
+  background: #f8fafc;
+}
+
+.accordion-item.single-item.active .acc-header {
+  background: #e0f2fe;
+  color: var(--primary-hover);
+  font-weight: 700;
+}
+
+.acc-icon { font-size: 1.05rem; }
+.acc-label { flex: 1; }
+
+.acc-arrow {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  transition: transform 0.25s ease;
+}
+
+.accordion-item.open .acc-arrow {
+  transform: rotate(180deg);
+}
+
+/* Drawer & Scrollbar */
+.acc-drawer {
+  display: none;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+}
+
+.accordion-item.open .acc-drawer {
+  display: block;
+}
+
+.custom-scroller::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scroller::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+.custom-scroller::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+.acc-sub-list {
+  list-style: none;
+  padding: 4px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.acc-sub-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.acc-sub-item:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+  padding-left: 14px;
+}
+
+.acc-sub-item.active {
+  background: #e0f2fe;
+  color: var(--primary-hover);
+  font-weight: 700;
+}
+
+.sub-dot {
+  font-size: 0.55rem;
+  color: var(--accent);
+}
+
+/* Trend & Advice Cards */
+.trend-widget { background: linear-gradient(135deg, #f0fdfa, #f8fafc); border-color: #99f6e4; }
+.trend-header { font-size: 0.85rem; font-weight: 700; color: #0d9488; margin-bottom: 6px; }
+.trend-desc { font-size: 0.78rem; color: #475569; line-height: 1.5; margin-bottom: 8px; }
+.trend-badge { display: inline-block; background: #ccfbf1; color: #0f766e; font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 6px; }
+
+.advice-card { background: #fafaf9; border: 1px dashed #cbd5e1; }
+.advice-card h4 { font-size: 0.82rem; color: var(--primary); margin-bottom: 6px; }
+.advice-card p { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; }
+.btn-sidebar-link { font-size: 0.78rem; font-weight: 700; color: var(--primary); text-decoration: none; }
+.btn-sidebar-link:hover { text-decoration: underline; }
+
+/* ==========================================================================
+   4. Hero Slider (ปลดฟิล์มดำออก 100% ภาพใสเต็มตา)
+   ========================================================================== */
+.portal-main { display: flex; flex-direction: column; gap: 18px; }
+
+.hero-slider-wrap {
+  position: relative;
+  background: transparent; /* ตัดสีพื้นหลังมืดออก */
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  min-height: 380px;
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-size: cover;
+  background-position: center;
+  filter: none; /* ไม่มีฟิลเตอร์ */
+  z-index: 1;
+  transition: background-image 0.6s ease-in-out;
+}
+
+.hero-slide {
+  padding: 0;
+  position: relative;
+  z-index: 2;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+  background: none;
+}
+
+/* ปลดฟิล์มดำกราเดียนต์ออกให้หมด เหลือแค่พื้นหลังใสและเงาตัวอักษรให้อ่านง่าย */
+.hero-bottom-bar {
+  width: 100%;
+  padding: 16px 24px 20px 24px;
+  background: transparent; /* ไม่มีฟิล์มสีดำมาบัง */
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.hero-text-group {
+  flex: 1;
+  max-width: 780px;
+}
+
+.hero-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+
+.hero-tag {
+  background: #0284c7;
+  color: #ffffff;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.hero-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.hero-desc {
+  font-size: 0.85rem;
+  color: #ffffff;
+  margin: 4px 0 0 0;
+  line-height: 1.4;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.95);
+}
+
+.btn-hero-review {
+  background: #0284c7;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.btn-hero-review:hover {
+  background: #0369a1;
+  transform: translateY(-1px);
+}
+
+.slider-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 10;
+}
+
+.s-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+.s-dot.active {
+  background: #38bdf8;
+  width: 22px;
+  border-radius: 4px;
+}
+
+.slider-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(15, 23, 42, 0.5);
+  color: #fff;
+  border: none;
+  font-size: 1.8rem;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.slider-arrow:hover { background: rgba(15, 23, 42, 0.85); }
+.slider-arrow.prev, .slider-arrow.left { left: 12px; }
+.slider-arrow.next, .slider-arrow.right { right: 12px; }
+
+/* ==========================================================================
+   5. กริดพิกัดท่องเที่ยว
+   ========================================================================== */
+.content-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+}
+.content-header-bar h2 { font-size: 1.15rem; color: var(--text-main); }
+.update-sub { font-size: 0.75rem; color: var(--text-muted); }
+.badge-count { font-size: 0.78rem; background: #e2e8f0; color: #475569; padding: 3px 9px; border-radius: 12px; font-weight: 600; }
+
+.places-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.place-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.place-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.08); border-color: #bae6fd; }
+
+.place-img-wrap {
+  height: 140px;
+  position: relative;
+  overflow: hidden;
+  background: #cbd5e1;
+}
+.place-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+.card-badge { position: absolute; top: 8px; left: 8px; background: rgba(15, 23, 42, 0.8); color: #fff; font-size: 0.7rem; padding: 2px 7px; border-radius: 4px; }
+
+.card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-province { font-size: 0.75rem; color: var(--primary); font-weight: 600; margin-bottom: 2px; }
+.card-title { font-size: 0.92rem; font-weight: 700; color: var(--text-main); margin-bottom: 8px; line-height: 1.35; }
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+}
+.card-price { font-size: 0.8rem; font-weight: 700; color: var(--danger); }
+.btn-card-action { background: #f0f9ff; border: 1px solid #bae6fd; color: var(--primary-hover); font-size: 0.74rem; font-weight: 600; padding: 4px 8px; border-radius: 6px; }
+
+.load-more-wrap { text-align: center; margin-top: 12px; }
+.btn-load-more {
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 10px 24px;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  transition: all 0.2s;
+}
+.btn-load-more:hover { background: #e0f2fe; border-color: #7dd3fc; }
+
+/* ==========================================================================
+   6. Semantic SEO & Footer
+   ========================================================================== */
+.seo-directory-section {
+  max-width: 1360px;
+  margin: 36px auto 0;
+  padding: 24px 16px;
+  background: var(--surface);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+.seo-header { margin-bottom: 14px; border-bottom: 2px solid #f1f5f9; padding-bottom: 8px; }
+.seo-header h2 { font-size: 1.15rem; color: var(--text-main); }
+.seo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.seo-col h3 { font-size: 0.92rem; color: var(--primary); margin-bottom: 8px; }
+.seo-links-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.seo-links-list li a { color: #475569; text-decoration: none; font-size: 0.82rem; }
+.seo-links-list li a:hover { color: var(--primary); text-decoration: underline; }
+
+.portal-footer { background: #0f172a; color: #94a3b8; margin-top: 40px; padding: 36px 16px 20px; }
+.footer-container { max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr; gap: 24px; }
+.footer-brand { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; color: #fff; }
+.footer-desc { font-size: 0.82rem; margin-bottom: 8px; line-height: 1.6; }
+.affiliate-disclosure { font-size: 0.74rem; color: #64748b; border-left: 3px solid var(--primary); padding-left: 8px; line-height: 1.5; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.footer-links a { color: #94a3b8; text-decoration: none; font-size: 0.82rem; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom { border-top: 1px solid #1e293b; max-width: 1360px; margin: 24px auto 0; padding-top: 14px; text-align: center; font-size: 0.75rem; color: #64748b; }
+
+/* ==========================================================================
+   7. Modals: Multi-Media Portal (Photo Showcase 10 ภาพ + Direct Video + Radar Map)
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15, 23, 42, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 999999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-overlay.show { display: flex; }
+
+.modal-window {
+  background: var(--surface);
+  width: 100%;
+  max-width: 820px;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  max-height: 92vh;
+  transition: all 0.25s ease;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid var(--border);
+  background: #ffffff;
+}
+
+.modal-title-group h3 { font-size: 1.15rem; color: var(--text-main); line-height: 1.3; }
+.modal-badge { font-size: 0.72rem; color: var(--primary); font-weight: 700; }
+
+.modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ปุ่มเด้งไปดูคลิปทางการบนแท็บใหม่ */
+.btn-direct-yt {
+  background: #ff0000;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(255, 0, 0, 0.25);
+  white-space: nowrap;
+}
+
+.btn-direct-yt:hover {
+  background: #cc0000;
+  transform: translateY(-1px);
+}
+
+/* แถบสวิตช์เลือกสื่อ (แกลเลอรีภาพถ่าย <-> เรดาร์นำทาง) */
+.media-tabs-switcher {
+  display: flex;
+  gap: 4px;
+  background: #f1f5f9;
+  padding: 3px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+
+.btn-tab-media {
+  background: transparent;
+  border: none;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 5px 12px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-tab-media:hover {
+  color: var(--primary);
+}
+
+.btn-tab-media.active {
+  background: var(--surface);
+  color: var(--primary-hover);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn-close-modal {
+  background: #f1f5f9;
+  border: none;
+  font-size: 1.1rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+.btn-close-modal:hover { background: #e2e8f0; color: var(--text-main); }
+
+.modal-body-wrapper {
+  overflow-y: auto;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.modal-view-state {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.modal-view-state.hidden { display: none !important; }
+
+/* --- [STATE A: แกลเลอรีภาพถ่ายสถานที่จริง 10 ภาพ] --- */
+.gallery-slider-box {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+.gallery-slide-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* ภาพสไลด์แบบเฟดซ้อนกัน */
+.gal-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease-in-out, visibility 0.6s;
+}
+
+.gal-img.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 2;
+}
+
+.gallery-counter-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(15, 23, 42, 0.75);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  z-index: 5;
+  backdrop-filter: blur(4px);
+}
+
+.gal-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(15, 23, 42, 0.5);
+  color: #ffffff;
+  border: none;
+  font-size: 1.6rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: background 0.2s;
+}
+
+.gal-arrow:hover {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.gal-arrow.left { left: 12px; }
+.gal-arrow.right { right: 12px; }
+
+.gal-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 5;
+}
+
+.g-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.g-dot.active {
+  background: #38bdf8;
+  width: 20px;
+  border-radius: 4px;
+}
+
+.video-info-box {
+  padding: 16px 20px 20px;
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.video-desc-wrap h4 { font-size: 1rem; color: var(--text-main); margin-bottom: 4px; }
+.video-desc-wrap p { font-size: 0.84rem; color: #475569; line-height: 1.5; }
+
+.modal-affiliate-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-smart-aff {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-align: center;
+  color: #fff;
+  transition: opacity 0.2s;
+}
+.btn-smart-aff:hover { opacity: 0.92; }
+.btn-smart-aff.hotel { background: #1d4ed8; }
+.btn-smart-aff.insure { background: #059669; }
+.btn-smart-aff.video-link { background: #dc2626; }
+.btn-smart-aff.video-link:hover { background: #b91c1c; }
+
+/* --- [STATE B: แผนที่เส้นทาง & เรดาร์ความปลอดภัย] --- */
+.map-radar-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0f172a;
+  color: #fff;
+  padding: 10px 18px;
+  gap: 12px;
+}
+
+.route-metrics {
+  display: flex;
+  gap: 14px;
+  font-size: 0.82rem;
+}
+.route-metrics strong { color: #38bdf8; font-weight: 700; }
+
+.btn-open-gmaps {
+  background: #2563eb;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+.btn-open-gmaps:hover { background: #1d4ed8; }
+
+.radar-filter-bar {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 16px;
+  gap: 8px;
+  overflow-x: auto;
+}
+.radar-filter-bar::-webkit-scrollbar { display: none; }
+
+.radar-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.radar-buttons {
+  display: flex;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-radar {
+  background: var(--surface);
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 16px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-radar:hover { background: #e0f2fe; border-color: #7dd3fc; }
+.btn-radar.active {
+  background: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+.interactive-map-container {
+  width: 100%;
+  height: 420px;
+  background: #e2e8f0;
+  position: relative;
+  z-index: 10;
+}
+
+.safety-quick-card {
+  display: flex;
+  align-items: center;
+  background: #fff1f2;
+  border-top: 1px solid #fecdd3;
+  padding: 10px 18px;
+  gap: 12px;
+}
+.safety-icon { font-size: 1.5rem; }
+.safety-info { flex: 1; }
+.safety-info h5 { font-size: 0.88rem; color: #9f1239; margin-bottom: 2px; }
+.safety-info p { font-size: 0.76rem; color: #e11d48; margin: 0; }
+
+.btn-call-emergency {
+  background: #e11d48;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+  transition: background 0.2s;
+  box-shadow: 0 2px 6px rgba(225, 29, 72, 0.3);
+}
+.btn-call-emergency:hover { background: #be123c; }
+
+/* QR PromptPay */
+.qr-window { max-width: 380px; text-align: center; }
+.qr-body { padding: 20px; }
+.qr-box { background: #faf5ff; border: 1px solid #e9d5ff; padding: 16px; border-radius: 14px; }
+.qr-real-card { display: flex; flex-direction: column; align-items: center; }
+.promptpay-qr-img { width: 100%; max-width: 250px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-bottom: 12px; }
+.qr-note { font-size: 0.9rem; color: #4c1d95; margin-bottom: 4px; }
+.btn-download-qr {
+  display: inline-block;
+  background: #7e22ce;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 20px;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+.btn-download-qr:hover { background: #6b21a8; }
+
+/* ==========================================================================
+   8. Responsive ควบคุมมือถือแนวตั้ง (400x850) และ แนวนอน (850x400)
+   ========================================================================== */
+
+/* กฎหลักเมื่อหน้าจอเล็กกว่า 768px (รวมมือถือ 400x850) */
+@media screen and (max-width: 768px) {
+  .nav-row-main { padding: 8px 12px; gap: 8px; }
+  .main-logo-img { height: 38px; }
+  .support-text { display: none; }
+  .btn-support { padding: 6px 8px; }
+
+  .search-capsule.mobile-active {
+    position: fixed;
+    top: 6px; left: 8px; right: 8px;
+    z-index: 600;
+    max-width: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  }
+  .search-capsule.mobile-active .search-close-btn { display: block; }
+
+  .capsule-scroller {
+    overflow-x: auto !important;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+  }
+  .capsule-scroller::-webkit-scrollbar { display: none; }
+
+  .portal-container { grid-template-columns: 1fr; margin: 8px auto; padding: 0 8px; gap: 12px; }
+  .portal-sidebar { gap: 8px; }
+  .trend-widget, .advice-card { display: none; }
+  
+  .season-chips { flex-direction: row; overflow-x: auto; }
+  .chip-season { white-space: nowrap; flex: 1; text-align: center; }
+
+  .hero-slider-wrap { min-height: 240px; }
+  .hero-slide { min-height: 240px; }
+  .hero-bottom-bar { padding: 12px 14px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .hero-title { font-size: 1.05rem; }
+  .hero-desc { font-size: 0.75rem; }
+  .btn-hero-review { width: 100%; text-align: center; }
+
+  .places-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .place-img-wrap { height: 95px; }
+  .card-body { padding: 8px; }
+  .card-title { font-size: 0.8rem; margin-bottom: 4px; }
+  .card-price { font-size: 0.72rem; }
+  .btn-card-action { font-size: 0.68rem; padding: 3px 5px; }
+
+  .seo-grid { grid-template-columns: 1fr; }
+  .footer-container { grid-template-columns: 1fr; }
+
+  /* คุมขนาด Modal สำหรับมือถือแนวตั้ง (400x850) */
+  .modal-overlay { padding: 8px; }
+  .modal-window {
+    max-height: 96vh;
+    border-radius: 14px;
+  }
+  .interactive-map-container { height: 340px; }
+  .map-radar-bar { flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 12px; }
+  .btn-open-gmaps { width: 100%; text-align: center; }
+  .route-metrics { font-size: 0.78rem; width: 100%; justify-content: space-between; }
+  .btn-smart-aff { min-width: 100%; }
+}
+
+/* กฎเฉพาะสำหรับมือถือแนวนอน (Landscape เช่น 850x400 หรือความสูงต่ำกว่า 500px) */
+@media screen and (max-height: 500px) {
+  .top-nav-container { position: relative; }
+  .modal-overlay { padding: 4px; }
+  .modal-window {
+    max-height: 98vh;
+    border-radius: 10px;
+  }
+  .modal-header { padding: 6px 14px; }
+  .modal-title-group h3 { font-size: 0.95rem; }
+
+  .interactive-map-container { height: 180px; }
+  .video-info-box { padding: 8px 12px; gap: 8px; }
+  .map-radar-bar { padding: 4px 10px; }
+  .safety-quick-card { padding: 6px 12px; }
+}
+/* ล็อกขนาดแคปซูลค้นหาให้สมดุล */
+.search-capsule {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+#searchBtn {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+  border: none !important;
+  padding: 6px 16px !important;
+  border-radius: 20px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+}
+
+#searchBtn:hover {
+  background: #0369a1 !important;
+}
+/* ==========================================================================
+   LNY UNIFIED MASTER FOOTER (6-Columns Modern Dark Theme)
+   ========================================================================== */
+
+/* 1. กรอบฟุตเตอร์รวม แผ่กว้างเต็มจอ พื้นหลังเข้มเนียน */
+.lny-master-footer {
+  width: 100% !important;
+  background-color: #0b1120 !important;
+  color: #94a3b8 !important;
+  border-top: 1px solid #1e293b !important;
+  margin-top: 50px !important;
+  padding: 36px 0 24px 0 !important;
+  font-family: 'Sarabun', sans-serif !important;
+  box-sizing: border-box !important;
+  clear: both !important;
+}
+
+.footer-inner-wrapper {
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  box-sizing: border-box !important;
+}
+
+/* 2. หัวข้อ Semantic SEO จัดกึ่งกลางจอ สวยเด่น */
+.seo-center-header {
+  text-align: center !important;
+  margin-bottom: 24px !important;
+  padding-bottom: 16px !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+
+.seo-title-text {
+  color: #f8fafc !important;
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  margin: 0 0 6px 0 !important;
+}
+
+.seo-subtitle-text {
+  color: #64748b !important;
+  font-size: 0.88rem !important;
+  margin: 0 !important;
+}
+
+/* 3. กล่อง Scrollbar แนวตั้ง (สูงกำลังพอดี ไม่เกะกะสายตา) */
+.seo-scroll-container {
+  height: 185px !important;
+  max-height: 185px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  margin-bottom: 28px !important;
+  padding-right: 10px !important;
+  scrollbar-width: thin;
+  scrollbar-color: #334155 #0b1120;
+}
+
+.seo-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+.seo-scroll-container::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+.seo-scroll-container::-webkit-scrollbar-thumb {
+  background: #334155;
+  border-radius: 4px;
+}
+.seo-scroll-container::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+/* 4. จุดสำคัญ: บังคับแบ่ง 6 คอลัมน์ แผ่จากซ้ายไปขวาเท่าๆ กัน */
+.seo-grid-6cols {
+  display: grid !important;
+  grid-template-columns: repeat(6, 1fr) !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+.seo-box {
+  min-width: 0 !important;
+}
+
+.box-title {
+  color: #38bdf8 !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  margin: 0 0 10px 0 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.box-links {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.box-links li {
+  margin-bottom: 6px !important;
+}
+
+/* ลิงก์สถานที่ ตัวหนังสือสีขาวนวล อ่านสบายตา */
+.box-links a {
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  font-size: 0.82rem !important;
+  display: block !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  transition: all 0.2s ease !important;
+}
+
+.box-links a:hover {
+  color: #38bdf8 !important;
+  transform: translateX(3px) !important;
+  text-decoration: underline !important;
+}
+
+/* 5. ท้ายล่างสุด: รายละเอียดระบบ ลิขสิทธิ์ และสายด่วน */
+/* ==========================================================================
+   LNY FOOTER BOTTOM (จัดวาง 2 ฝั่งคู่ขนาน + เมนูกึ่งกลางจอแบบมืออาชีพ)
+   ========================================================================== */
+.footer-bottom-unified {
+  border-top: 1px solid #1e293b !important;
+  padding-top: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 22px !important;
+  width: 100% !important;
+}
+
+/* 1. วางเนื้อหา 2 ฝั่ง เรียงคู่ขนานซ้าย-ขวา แบบกล่องสมดุล */
+.footer-dual-notes {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 24px !important;
+  width: 100% !important;
+}
+
+.note-card {
+  background: rgba(15, 23, 42, 0.4) !important;
+  border: 1px solid rgba(51, 65, 85, 0.4) !important;
+  border-radius: 8px !important;
+  padding: 14px 18px !important;
+  font-size: 0.82rem !important;
+  line-height: 1.6 !important;
+  color: #94a3b8 !important;
+}
+
+.note-card strong {
+  color: #f1f5f9 !important;
+  display: block !important;
+  margin-bottom: 4px !important;
+  font-size: 0.86rem !important;
+}
+
+.note-card p {
+  margin: 0 !important;
+}
+
+.affiliate-box {
+  background: rgba(2, 132, 199, 0.05) !important;
+  border-color: rgba(2, 132, 199, 0.2) !important;
+}
+
+.affiliate-box strong {
+  color: #38bdf8 !important;
+}
+
+/* 2. เมนูกฎหมายและลิขสิทธิ์ ล็อคให้อยู่ตรงกลางจอ 100% */
+.footer-center-legal {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 10px !important;
+  padding-top: 8px !important;
+}
+
+.legal-links-row {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 14px !important;
+}
+
+.legal-links-row a {
+  color: #cbd5e1 !important;
+  text-decoration: none !important;
+  font-size: 0.84rem !important;
+  transition: color 0.2s ease !important;
+}
+
+.legal-links-row a:hover {
+  color: #38bdf8 !important;
+  text-decoration: underline !important;
+}
+
+.highlight-tel {
+  color: #f59e0b !important;
+  font-weight: 500 !important;
+}
+
+.highlight-tel:hover {
+  color: #fbbf24 !important;
+}
+
+.legal-dot {
+  color: #334155 !important;
+  font-size: 0.8rem !important;
+}
+
+.copy-year {
+  color: #64748b !important;
+  font-size: 0.78rem !important;
+  margin-top: 4px !important;
+}
+
+/* รองรับจอขนาดเล็กและมือถือ */
+@media (max-width: 768px) {
+  .footer-dual-notes {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .legal-links-row {
+    gap: 8px !important;
+  }
+}
