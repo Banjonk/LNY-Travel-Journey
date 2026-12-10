@@ -31,7 +31,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:00.411Z"
+    "updated_at": "2026-12-10T01:15:21.829Z"
   },
   {
     "id": "th-loei-phukradueng-001",
@@ -65,36 +65,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T07:42:43.468Z",
-    "default_thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lom_Sak_Cliff_%28I%29.jpg/1280px-Lom_Sak_Cliff_%28I%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-    "gallery": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lom_Sak_Cliff_%28I%29.jpg/1280px-Lom_Sak_Cliff_%28I%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Anodard_Pond_%28II%29.jpg/1280px-Anodard_Pond_%28II%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Anodard_Pond_%28I%29.jpg/1280px-Anodard_Pond_%28I%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_7.jpg/1280px-%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_7.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Altitude_Phu_Kradueng.jpg/500px-Altitude_Phu_Kradueng.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/N._sp._Phukradung.jpg/500px-N._sp._Phukradung.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Acer_calcaratum_%28I%29.jpg/1280px-Acer_calcaratum_%28I%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Na_Noi_Cliff_%28I%29.jpg/1280px-Na_Noi_Cliff_%28I%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lom_Sak_Cliff_%28I%29.jpg/1280px-Lom_Sak_Cliff_%28I%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Acer_calcaratum.jpg/1280px-Acer_calcaratum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
-    ],
-    "amenities": {
-      "place_id": "th-loei-phukradueng-001",
-      "lodging_5km": [
-        {
-          "name": "โรงแรมใกล้เคียง (เลย)",
-          "radius_km": 3.5,
-          "booking_partner": "Agoda"
-        }
-      ],
-      "checkin_15km": [
-        {
-          "name": "จุดเช็กอิน & คาเฟ่ (เลย)",
-          "radius_km": 8
-        }
-      ]
-    }
+    "updated_at": "2026-12-10T01:15:23.889Z"
   },
   {
     "id": "th-pna-similan-001",
@@ -128,7 +99,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:00.807Z"
+    "updated_at": "2026-12-10T01:15:24.007Z"
   },
   {
     "id": "osm-144025468",
@@ -162,7 +133,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:01.885Z"
+    "updated_at": "2026-12-10T01:15:24.116Z"
   },
   {
     "id": "osm-245227907",
@@ -196,7 +167,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:03.948Z"
+    "updated_at": "2026-12-10T01:15:24.233Z"
   },
   {
     "id": "osm-249393224",
@@ -230,7 +201,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:06.019Z"
+    "updated_at": "2026-12-10T01:15:24.343Z"
   },
   {
     "id": "osm-255447451",
@@ -264,7 +235,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:07.331Z"
+    "updated_at": "2026-12-10T01:15:24.454Z"
   },
   {
     "id": "osm-259055962",
@@ -298,7 +269,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:08.591Z"
+    "updated_at": "2026-12-10T01:15:24.563Z"
   },
   {
     "id": "osm-259056661",
@@ -332,7 +303,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:09.903Z"
+    "updated_at": "2026-12-10T01:15:24.679Z"
   },
   {
     "id": "osm-259288817",
@@ -366,7 +337,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:10.214Z"
+    "updated_at": "2026-12-10T01:15:24.790Z"
   },
   {
     "id": "osm-259288820",
@@ -400,7 +371,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:11.608Z"
+    "updated_at": "2026-12-10T01:15:24.912Z"
   },
   {
     "id": "osm-259745325",
@@ -434,7 +405,7 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:12.901Z"
+    "updated_at": "2026-12-10T01:15:25.019Z"
   },
   {
     "id": "osm-261548236",
@@ -468,6 +439,40 @@
       "police": "ตำรวจท่องเที่ยว / Emergency",
       "tel": "1155"
     },
-    "updated_at": "2026-10-13T10:16:14.188Z"
+    "updated_at": "2026-12-10T01:15:25.137Z"
+  },
+  {
+    "id": "osm-261548252",
+    "name": "น้ำตกแจ้ซ้อน",
+    "english_name": "Chae Son Waterfall",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "province": "ประเทศไทย",
+    "country": "TH",
+    "region": "th-all",
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "coords": {
+      "lat": 18.8421726,
+      "lng": 99.4676818
+    },
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    },
+    "video_anchor": "https://www.youtube.com/results?search_query=%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%99%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "line_oa": "https://line.me/R/ti/p/@lnytravel",
+    "emergency": {
+      "police": "ตำรวจท่องเที่ยว / Emergency",
+      "tel": "1155"
+    },
+    "updated_at": "2026-12-10T01:15:25.254Z"
   }
 ]

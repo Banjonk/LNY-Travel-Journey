@@ -1,25 +1,26 @@
 [
   {
     "place_id": "th-kan-heritage-001",
-    "cover_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kwai_bridge.jpg/1280px-Kwai_bridge.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "cover_img": "https://upload.wikimedia.org/wikipedia/en/0/09/TheBridgeOverTheRiverKwai.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled",
     "gallery": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Kwai_bridge.jpg/1280px-Kwai_bridge.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Railway_bridge_over_the_river_kwai.JPG/1280px-Railway_bridge_over_the_river_kwai.JPG?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Kwai_bridge_Pano.jpg/1280px-Kwai_bridge_Pano.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/PRESERVED_STEAM_LOCOMOTIVE_USED_ON_THE_DEATH_RAILWAY_AT_THE_RIVER_KWAI_BRIDGE_KANCHANBURI_THAILAND_JAN_2013_%288515947200%29.jpg/250px-PRESERVED_STEAM_LOCOMOTIVE_USED_ON_THE_DEATH_RAILWAY_AT_THE_RIVER_KWAI_BRIDGE_KANCHANBURI_THAILAND_JAN_2013_%288515947200%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/%E0%B9%82%E0%B8%A1%E0%B8%81%E0%B8%B8%E0%B8%A5_C56_%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%82_709_3.jpg/250px-%E0%B9%82%E0%B8%A1%E0%B8%81%E0%B8%B8%E0%B8%A5_C56_%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%82_709_3.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/%E0%B9%82%E0%B8%A1%E0%B8%81%E0%B8%B8%E0%B8%A5_C56_%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%82_740_3.jpg/250px-%E0%B9%82%E0%B8%A1%E0%B8%81%E0%B8%B8%E0%B8%A5_C56_%E0%B8%AB%E0%B8%A1%E0%B8%B2%E0%B8%A2%E0%B9%80%E0%B8%A5%E0%B8%82_740_3.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
       "https://upload.wikimedia.org/wikipedia/en/0/09/TheBridgeOverTheRiverKwai.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail_unscaled"
     ]
   },
   {
-    "place_id": "th-pna-similan-001",
-    "cover_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%B1%E0%B8%99_%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B08.jpg/1280px-%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%B1%E0%B8%99_%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B08.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "place_id": "th-loei-phukradueng-001",
+    "cover_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lom_Sak_Cliff_%28I%29.jpg/1280px-Lom_Sak_Cliff_%28I%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "gallery": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%B1%E0%B8%99_%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B08.jpg/1280px-%E0%B8%97%E0%B8%B4%E0%B8%A7%E0%B8%97%E0%B8%B1%E0%B8%A8%E0%B8%99%E0%B9%8C%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%AA%E0%B8%B4%E0%B8%A1%E0%B8%B4%E0%B8%A5%E0%B8%B1%E0%B8%99_%E0%B9%80%E0%B8%81%E0%B8%B2%E0%B8%B08.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Similan_islands.png/500px-Similan_islands.png?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Similan_Island_01_%28MK%29.jpg/1280px-Similan_Island_01_%28MK%29.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Kosimilanpanorama.jpg/1280px-Kosimilanpanorama.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lom_Sak_Cliff_%28I%29.jpg/1280px-Lom_Sak_Cliff_%28I%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Acer_calcaratum.jpg/1280px-Acer_calcaratum.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Phu_Kradueng_%283%29.jpg/1280px-Phu_Kradueng_%283%29.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/%E0%B8%A5%E0%B8%B3%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88_87_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_%E0%B9%80%E0%B8%A5%E0%B8%A2%2C%2C%2C%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B9%80%E0%B9%80%E0%B8%94%E0%B8%87.jpg/330px-%E0%B8%A5%E0%B8%B3%E0%B8%94%E0%B8%B1%E0%B8%9A%E0%B8%97%E0%B8%B5%E0%B9%88_87_%E0%B8%AD%E0%B8%B8%E0%B8%97%E0%B8%A2%E0%B8%B2%E0%B8%99%E0%B9%81%E0%B8%AB%E0%B9%88%E0%B8%87%E0%B8%8A%E0%B8%B2%E0%B8%95%E0%B8%B4%E0%B8%A0%E0%B8%B9%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%94%E0%B8%B6%E0%B8%87_%E0%B9%80%E0%B8%A5%E0%B8%A2%2C%2C%2C%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B9%80%E0%B9%80%E0%B8%94%E0%B8%87.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+    ]
+  },
+  {
+    "place_id": "th-pna-similan-001",
+    "cover_img": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80"
     ]
   },
   {
@@ -66,12 +67,9 @@
   },
   {
     "place_id": "osm-259288817",
-    "cover_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/View_from_Doi_Inthanon.jpg/250px-View_from_Doi_Inthanon.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+    "cover_img": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80",
     "gallery": [
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/View_from_Doi_Inthanon.jpg/250px-View_from_Doi_Inthanon.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mae_Ya_Waterfall_in_Doi_Inthanon_National_Park%2C_Chiang_Mai%2C_Thailand.jpg/250px-Mae_Ya_Waterfall_in_Doi_Inthanon_National_Park%2C_Chiang_Mai%2C_Thailand.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Doi_inthanon_control_and_reporting_center.JPG/250px-Doi_inthanon_control_and_reporting_center.JPG?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/InthanonPeak.jpg/250px-InthanonPeak.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
+      "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80"
     ]
   },
   {
@@ -90,6 +88,13 @@
   },
   {
     "place_id": "osm-261548236",
+    "cover_img": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80",
+    "gallery": [
+      "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80"
+    ]
+  },
+  {
+    "place_id": "osm-261548252",
     "cover_img": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80",
     "gallery": [
       "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80"

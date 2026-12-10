@@ -405,5 +405,31 @@
       "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
       "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
     }
+  },
+  {
+    "id": "osm-261548252",
+    "name": "น้ำตกแจ้ซ้อน",
+    "english_name": "Chae Son Waterfall",
+    "search_keyword": "น้ำตกแจ้ซ้อน Thailand",
+    "geo_scope": {
+      "zone": "asia-southeast",
+      "country_code": "TH",
+      "dial_code": "+66",
+      "region": "th-all",
+      "province": "ประเทศไทย"
+    },
+    "coords": {
+      "lat": 18.8421726,
+      "lng": 99.4676818
+    },
+    "category": "heritage",
+    "type": "evergreen",
+    "season": "all",
+    "video_anchor": "https://www.youtube.com/results?search_query=%E0%B8%99%E0%B9%89%E0%B8%B3%E0%B8%95%E0%B8%81%E0%B9%81%E0%B8%88%E0%B9%89%E0%B8%8B%E0%B9%89%E0%B8%AD%E0%B8%99%20%E0%B8%97%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B9%80%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%A7",
+    "official_status": {
+      "is_closed": false,
+      "notice": "เปิดให้บริการตามเวลาทำการพื้นที่",
+      "authority": "หน่วยงานดูแลพื้นที่ท้องถิ่น"
+    }
   }
 ]

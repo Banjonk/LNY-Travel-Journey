@@ -16,6 +16,22 @@
     ]
   },
   {
+    "place_id": "th-loei-phukradueng-001",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (เลย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (เลย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
     "place_id": "th-pna-similan-001",
     "lodging_5km": [
       {
@@ -177,6 +193,22 @@
   },
   {
     "place_id": "osm-261548236",
+    "lodging_5km": [
+      {
+        "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
+        "radius_km": 3.5,
+        "booking_partner": "Agoda"
+      }
+    ],
+    "checkin_15km": [
+      {
+        "name": "จุดเช็กอิน & คาเฟ่ (ประเทศไทย)",
+        "radius_km": 8
+      }
+    ]
+  },
+  {
+    "place_id": "osm-261548252",
     "lodging_5km": [
       {
         "name": "โรงแรมใกล้เคียง (ประเทศไทย)",
