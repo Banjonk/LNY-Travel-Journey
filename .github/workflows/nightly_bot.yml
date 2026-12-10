@@ -10,6 +10,7 @@ on:
 jobs:
   sentinel-run:
     runs-on: ubuntu-latest
+    environment: github-pages
     permissions:
       contents: write # ให้สิทธิ์บอทเขียนและ Push ไฟล์อัปเดตขึ้น Repo
 
