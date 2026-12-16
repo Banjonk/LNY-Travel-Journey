@@ -67,9 +67,12 @@
   },
   {
     "place_id": "osm-259288817",
-    "cover_img": "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80",
+    "cover_img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/View_from_Doi_Inthanon.jpg/250px-View_from_Doi_Inthanon.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "gallery": [
-      "https://images.unsplash.com/photo-1528181304800-259b08848526?w=800&auto=format&fit=crop&q=80"
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/View_from_Doi_Inthanon.jpg/250px-View_from_Doi_Inthanon.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Mae_Ya_Waterfall_in_Doi_Inthanon_National_Park%2C_Chiang_Mai%2C_Thailand.jpg/250px-Mae_Ya_Waterfall_in_Doi_Inthanon_National_Park%2C_Chiang_Mai%2C_Thailand.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Doi_inthanon_control_and_reporting_center.JPG/250px-Doi_inthanon_control_and_reporting_center.JPG?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
+      "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/InthanonPeak.jpg/250px-InthanonPeak.jpg?utm_source=th.wikipedia.org&utm_campaign=parser&utm_content=thumbnail"
     ]
   },
   {
